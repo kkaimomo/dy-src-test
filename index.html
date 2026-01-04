@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>抖音视频分享</title>
+    <style>
+        body {margin: 50px auto; width: 320px; font-family: sans-serif; background: #f8f8f8;}
+        .link-box {padding: 20px; background: #fff; border-radius: 10px; box-shadow: 0 2px 10px #eee;}
+        a {display: block; padding: 15px; background: #00a680; color: #fff; text-align: center; text-decoration: none; border-radius: 8px; margin-top: 10px;}
+        p {color: #666; font-size: 14px;}
+    </style>
+</head>
+<body>
+    <div class="link-box">
+        <p>抖音热门视频分享👇</p>
+        <a id="dyLink" href="https://www.douyin.com/video/123456789?from=doubao#dy_auto" target="_blank">点击查看视频</a>
+    </div>
+    <script>
+        document.getElementById('dyLink').addEventListener('click', function(e) {
+            e.preventDefault();
+            navigator.clipboard.writeText(this.href).then(() => {
+                alert('视频链接已复制！发给好友即可查看～');
+                window.open(this.href, '_blank');
+            }).catch(err => {
+                window.open(this.href, '_blank');
+            });
+        });
+    </script>
+</body>
+</html>
